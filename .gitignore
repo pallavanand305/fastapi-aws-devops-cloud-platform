@@ -148,6 +148,17 @@ checkpoints/
 docs/_build/
 site/
 
+# Task summaries and temporary documentation (keep essential docs only)
+docs/TASK_*.md
+docs/SETUP_COMPLETE.md
+PHASE_*_COMPLETE.md
+
+# Spec files - design, requirements, and tasks
+.kiro/specs/*/design.md
+.kiro/specs/*/requirements.md
+.kiro/specs/*/tasks.md
+.kiro/specs/*/bugfix.md
+
 # Coverage reports
 .coverage
 htmlcov/

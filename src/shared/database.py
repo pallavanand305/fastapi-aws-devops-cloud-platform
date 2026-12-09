@@ -12,31 +12,26 @@ from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import DeclarativeBase
 
 # CockroachDB connection URL
-DATABASE_URL = "postgresql+psycopg://root@localhost:26257/fastapi_platform?sslmode=disable"
+DATABASE_URL = (
+    "postgresql+psycopg://root@localhost:26257/fastapi_platform?sslmode=disable"
+)
 
 
 class Base(DeclarativeBase):
     """Base class for all database models."""
+
     pass
 
 
 class BaseModel(Base):
     """Base model with common fields for all entities."""
-    
+
     __abstract__ = True
-    
-    id = Column(
-        UUID(as_uuid=True),
-        primary_key=True,
-        default=uuid.uuid4,
-        index=True
-    )
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4, index=True)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     updated_at = Column(
-        DateTime,
-        default=datetime.utcnow,
-        onupdate=datetime.utcnow,
-        nullable=False
+        DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False
     )
     is_active = Column(Boolean, default=True, nullable=False)
 
@@ -51,9 +46,7 @@ engine = create_async_engine(
 
 # Create async session factory
 AsyncSessionLocal = async_sessionmaker(
-    engine,
-    class_=AsyncSession,
-    expire_on_commit=False
+    engine, class_=AsyncSession, expire_on_commit=False
 )
 
 

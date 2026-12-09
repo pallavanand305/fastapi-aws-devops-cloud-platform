@@ -16,26 +16,19 @@ from .config_cockroach import cockroach_settings
 
 class Base(DeclarativeBase):
     """Base class for all database models."""
+
     pass
 
 
 class BaseModel(Base):
     """Base model with common fields for all entities."""
-    
+
     __abstract__ = True
-    
-    id = Column(
-        UUID(as_uuid=True),
-        primary_key=True,
-        default=uuid.uuid4,
-        index=True
-    )
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4, index=True)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     updated_at = Column(
-        DateTime,
-        default=datetime.utcnow,
-        onupdate=datetime.utcnow,
-        nullable=False
+        DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False
     )
     is_active = Column(Boolean, default=True, nullable=False)
 
@@ -50,9 +43,7 @@ engine = create_async_engine(
 
 # Create async session factory
 AsyncSessionLocal = async_sessionmaker(
-    engine,
-    class_=AsyncSession,
-    expire_on_commit=False
+    engine, class_=AsyncSession, expire_on_commit=False
 )
 
 

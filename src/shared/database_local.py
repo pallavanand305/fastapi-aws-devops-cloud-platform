@@ -16,21 +16,19 @@ from .config_local import local_settings
 
 class Base(DeclarativeBase):
     """Base class for all database models."""
+
     pass
 
 
 class BaseModel(Base):
     """Base model with common fields for all entities."""
-    
+
     __abstract__ = True
-    
+
     id = Column(TEXT, primary_key=True, default=lambda: str(uuid.uuid4()), index=True)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     updated_at = Column(
-        DateTime,
-        default=datetime.utcnow,
-        onupdate=datetime.utcnow,
-        nullable=False
+        DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False
     )
     is_active = Column(Boolean, default=True, nullable=False)
 
@@ -39,14 +37,12 @@ class BaseModel(Base):
 engine = create_async_engine(
     local_settings.database.url,
     echo=local_settings.debug,
-    connect_args={"check_same_thread": False}
+    connect_args={"check_same_thread": False},
 )
 
 # Create async session factory
 AsyncSessionLocal = async_sessionmaker(
-    engine,
-    class_=AsyncSession,
-    expire_on_commit=False
+    engine, class_=AsyncSession, expire_on_commit=False
 )
 
 

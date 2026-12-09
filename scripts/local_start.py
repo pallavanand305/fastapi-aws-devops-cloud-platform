@@ -8,6 +8,7 @@ import subprocess
 import time
 from pathlib import Path
 
+
 def check_python_version():
     """Check Python version."""
     if sys.version_info < (3, 11):
@@ -15,6 +16,7 @@ def check_python_version():
         return False
     print(f"✅ Python {sys.version_info.major}.{sys.version_info.minor} detected")
     return True
+
 
 def create_env_file():
     """Create .env file if it doesn't exist."""
@@ -30,17 +32,22 @@ def create_env_file():
     else:
         print("✅ .env file already exists")
 
+
 def install_dependencies():
     """Install Python dependencies."""
     print("📦 Installing Python dependencies...")
     try:
-        subprocess.run([sys.executable, "-m", "pip", "install", "-r", "requirements.txt"], 
-                      check=True, capture_output=True)
+        subprocess.run(
+            [sys.executable, "-m", "pip", "install", "-r", "requirements.txt"],
+            check=True,
+            capture_output=True,
+        )
         print("✅ Dependencies installed")
         return True
     except subprocess.CalledProcessError as e:
         print(f"❌ Failed to install dependencies: {e}")
         return False
+
 
 def start_uvicorn():
     """Start the FastAPI application with uvicorn."""
@@ -50,42 +57,52 @@ def start_uvicorn():
     print("   • Docs: http://localhost:8000/docs")
     print("   • Health: http://localhost:8000/health")
     print("")
-    print("⚠️  Note: Database and Redis connections will fail without those services running")
+    print(
+        "⚠️  Note: Database and Redis connections will fail without those services running"
+    )
     print("   Consider using Docker Compose for full functionality")
     print("")
     print("🛑 Press Ctrl+C to stop the server")
     print("")
-    
+
     try:
         # Start uvicorn with local version
-        subprocess.run([
-            sys.executable, "-m", "uvicorn", 
-            "src.main_local:app", 
-            "--host", "0.0.0.0", 
-            "--port", "8000", 
-            "--reload"
-        ])
+        subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "uvicorn",
+                "src.main_local:app",
+                "--host",
+                "0.0.0.0",
+                "--port",
+                "8000",
+                "--reload",
+            ]
+        )
     except KeyboardInterrupt:
         print("\n🛑 Server stopped")
+
 
 def main():
     """Main function."""
     print("🚀 ML Workflow Platform - Local Development Setup")
     print("=" * 50)
-    
+
     # Check Python version
     if not check_python_version():
         return
-    
+
     # Create .env file
     create_env_file()
-    
+
     # Install dependencies
     if not install_dependencies():
         return
-    
+
     # Start application
     start_uvicorn()
+
 
 if __name__ == "__main__":
     main()

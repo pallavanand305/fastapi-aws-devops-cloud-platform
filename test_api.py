@@ -7,6 +7,7 @@ import json
 
 BASE_URL = "http://localhost:8001"
 
+
 def test_health():
     """Test health endpoint."""
     print("🔍 Testing health endpoint...")
@@ -15,23 +16,22 @@ def test_health():
     print(f"Response: {response.json()}")
     print()
 
+
 def test_login():
     """Test login endpoint."""
     print("🔐 Testing login endpoint...")
-    login_data = {
-        "username": "admin",
-        "password": "admin123"
-    }
+    login_data = {"username": "admin", "password": "admin123"}
     response = requests.post(f"{BASE_URL}/api/v1/auth/login", json=login_data)
     print(f"Status: {response.status_code}")
     if response.status_code == 200:
         token_data = response.json()
         print(f"✅ Login successful!")
         print(f"Access Token: {token_data['access_token'][:50]}...")
-        return token_data['access_token']
+        return token_data["access_token"]
     else:
         print(f"❌ Login failed: {response.text}")
         return None
+
 
 def test_protected_endpoint(token):
     """Test protected endpoint with token."""
@@ -49,6 +49,7 @@ def test_protected_endpoint(token):
         print(f"❌ Failed: {response.text}")
     print()
 
+
 def test_registration():
     """Test user registration."""
     print("📝 Testing user registration...")
@@ -58,7 +59,7 @@ def test_registration():
         "first_name": "Test",
         "last_name": "User",
         "password": "testpass123",
-        "confirm_password": "testpass123"
+        "confirm_password": "testpass123",
     }
     response = requests.post(f"{BASE_URL}/api/v1/auth/register", json=reg_data)
     print(f"Status: {response.status_code}")
@@ -68,24 +69,25 @@ def test_registration():
         print(f"❌ Registration failed: {response.text}")
     print()
 
+
 def main():
     """Main test function."""
     print("🚀 ML Workflow Platform API Test")
     print("=" * 40)
-    
+
     # Test basic endpoints
     test_health()
-    
+
     # Test authentication
     token = test_login()
-    
+
     if token:
         # Test protected endpoints
         test_protected_endpoint(token)
-    
+
     # Test registration
     test_registration()
-    
+
     print("🎉 API testing completed!")
     print("\n📊 Available endpoints:")
     print("  • Health: GET /health")
@@ -96,6 +98,7 @@ def main():
     print("\n👥 Test users:")
     print("  • Admin: username=admin, password=admin123")
     print("  • Data Scientist: username=scientist, password=scientist123")
+
 
 if __name__ == "__main__":
     main()

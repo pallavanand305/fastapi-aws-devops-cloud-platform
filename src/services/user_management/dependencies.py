@@ -33,7 +33,7 @@ async def get_role_service(db: AsyncSession = Depends(get_db)) -> RoleService:
 
 async def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(security),
-    auth_service: AuthService = Depends(get_auth_service)
+    auth_service: AuthService = Depends(get_auth_service),
 ) -> User:
     """Get current authenticated user."""
     try:
@@ -48,56 +48,53 @@ async def get_current_user(
 
 
 async def get_current_active_user(
-    current_user: User = Depends(get_current_user)
+    current_user: User = Depends(get_current_user),
 ) -> User:
     """Get current active user."""
     if not current_user.is_active:
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Inactive user"
+            status_code=status.HTTP_400_BAD_REQUEST, detail="Inactive user"
         )
     return current_user
 
 
 def require_roles(required_roles: List[str]):
     """Dependency factory for role-based authorization."""
-    
+
     async def check_roles(
-        current_user: User = Depends(get_current_active_user)
+        current_user: User = Depends(get_current_active_user),
     ) -> User:
         """Check if user has required roles."""
         user_roles = [role.name for role in current_user.roles]
-        
+
         if not any(role in user_roles for role in required_roles):
             raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail="Insufficient permissions"
+                status_code=status.HTTP_403_FORBIDDEN, detail="Insufficient permissions"
             )
-        
+
         return current_user
-    
+
     return check_roles
 
 
 def require_permissions(required_permissions: List[str]):
     """Dependency factory for permission-based authorization."""
-    
+
     async def check_permissions(
-        current_user: User = Depends(get_current_active_user)
+        current_user: User = Depends(get_current_active_user),
     ) -> User:
         """Check if user has required permissions."""
         user_permissions = []
         for role in current_user.roles:
             user_permissions.extend([perm.name for perm in role.permissions])
-        
+
         if not any(perm in user_permissions for perm in required_permissions):
             raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail="Insufficient permissions"
+                status_code=status.HTTP_403_FORBIDDEN, detail="Insufficient permissions"
             )
-        
+
         return current_user
-    
+
     return check_permissions
 
 

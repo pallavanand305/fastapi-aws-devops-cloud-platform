@@ -68,10 +68,10 @@ def run_migrations_online() -> None:
     # Special handling for CockroachDB
     from sqlalchemy import create_engine
     from sqlalchemy.pool import NullPool
-    
+
     # Get the connection URL
     url = config.get_main_option("sqlalchemy.url")
-    
+
     # Create engine with CockroachDB-specific settings
     connectable = create_engine(
         url,
@@ -79,21 +79,21 @@ def run_migrations_online() -> None:
         # Add CockroachDB-specific options
         connect_args={
             "application_name": "alembic_migration",
-            "options": "-c default_transaction_isolation=serializable"
-        }
+            "options": "-c default_transaction_isolation=serializable",
+        },
     )
 
     with connectable.connect() as connection:
         # Set CockroachDB-specific settings
         connection.execute("SET sql_safe_updates = false")
-        
+
         context.configure(
-            connection=connection, 
+            connection=connection,
             target_metadata=target_metadata,
             # CockroachDB-specific render options
             render_as_batch=False,
             compare_type=True,
-            compare_server_default=True
+            compare_server_default=True,
         )
 
         with context.begin_transaction():
